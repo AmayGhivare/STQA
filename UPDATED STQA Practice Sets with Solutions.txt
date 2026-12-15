@@ -1,0 +1,399 @@
+STQA (SC3404) Practical Practice Sets
+Each set has 3 questions. Every question has 5 test conditions and a solution in Java.
+To test a program: paste it into OnlineGDB (language Java), click Run, type the input shown in the table and press Enter. Your output must match the expected output.
+Set 1
+Question 1. Equivalence partitioning: age check
+An age from 18 to 60 (both included) is valid. Read an age. Print Valid or Invalid.
+Test conditions
+#
+Condition
+Input
+Expected output
+1
+Just below the lower limit
+17
+Invalid
+2
+On the lower limit
+18
+Valid
+3
+Normal value inside the range
+40
+Valid
+4
+On the upper limit
+60
+Valid
+5
+Just above the upper limit
+61
+Invalid
+Solution
+import java.util.Scanner;
+ 
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int age = sc.nextInt();
+        String result = "";
+ 
+        if (age >= 18 && age <= 60) result = "Valid";
+        else result = "Invalid";
+ 
+        System.out.println(result);
+    }
+}
+Question 2. Decision table: login
+Read two letters: username correct (Y/N) and password correct (Y/N). Print Success if both are Y, Wrong Password if only the username is Y, Wrong Username if only the password is Y, and Access Denied if both are N.
+Test conditions
+#
+Condition
+Input
+Expected output
+1
+Username correct, password correct
+Y Y
+Success
+2
+Username correct, password wrong
+Y N
+Wrong Password
+3
+Username wrong, password correct
+N Y
+Wrong Username
+4
+Both wrong
+N N
+Access Denied
+5
+Correct details again after a failed try
+Y Y
+Success
+Solution
+import java.util.Scanner;
+ 
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        char u = sc.next().charAt(0);
+        char p = sc.next().charAt(0);
+        String result = "";
+ 
+        if (u == 'Y' && p == 'Y') result = "Success";
+        else if (u == 'Y') result = "Wrong Password";
+        else if (p == 'Y') result = "Wrong Username";
+        else result = "Access Denied";
+ 
+        System.out.println(result);
+    }
+}
+Question 3. Statement coverage
+Read executed statements and total statements. Print the statement coverage with two decimals, followed by %.
+Test conditions
+#
+Condition
+Input
+Expected output
+1
+All statements executed
+20 20
+100.00%
+2
+Half of the statements executed
+5 10
+50.00%
+3
+Only one statement executed
+1 10
+10.00%
+4
+Recurring decimal
+1 3
+33.33%
+5
+Answer that needs rounding up
+5 9
+55.56%
+Solution
+import java.util.Scanner;
+ 
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int executed = sc.nextInt();
+        int total = sc.nextInt();
+        double coverage = 0;
+ 
+        coverage = executed * 100.0 / total;
+ 
+        System.out.println(String.format("%.2f", coverage) + "%");
+    }
+}
+Set 2
+Question 1. Testing level
+Read a number from 1 to 3. Print Unit for 1, Integration for 2 and System for 3.
+Test conditions
+#
+Condition
+Input
+Expected output
+1
+Lowest code
+1
+Unit
+2
+Middle code
+2
+Integration
+3
+Highest code
+3
+System
+4
+Run the middle code again
+2
+Integration
+5
+Lowest code after the highest
+1
+Unit
+Solution
+import java.util.Scanner;
+ 
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int code = sc.nextInt();
+        String result = "";
+ 
+        if (code == 1) result = "Unit";
+        else if (code == 2) result = "Integration";
+        else result = "System";
+ 
+        System.out.println(result);
+    }
+}
+Question 2. Cyclomatic complexity
+Read E (edges) and N (nodes) of a control flow graph. Print V(G) = E - N + 2.
+Test conditions
+#
+Condition
+Input
+Expected output
+1
+Straight-line code, no decision
+4 5
+1
+2
+One decision
+4 4
+2
+3
+Two decisions
+8 7
+3
+4
+Three decisions
+11 9
+4
+5
+Large flow graph
+40 31
+11
+Solution
+import java.util.Scanner;
+ 
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int e = sc.nextInt();
+        int n = sc.nextInt();
+        int v = 0;
+ 
+        v = e - n + 2;
+ 
+        System.out.println(v);
+    }
+}
+Question 3. Test execution count
+Read n, then n results, each P (pass) or F (fail). Print the number of passed and failed tests.
+Test conditions
+#
+Condition
+Input
+Expected output
+1
+All tests pass
+4 P P P P
+Passed=4 Failed=0
+2
+All tests fail
+3 F F F
+Passed=0 Failed=3
+3
+Mixed results
+5 P P F P F
+Passed=3 Failed=2
+4
+Only one test
+1 P
+Passed=1 Failed=0
+5
+Pass and fail alternate
+4 F P F P
+Passed=2 Failed=2
+Solution
+import java.util.Scanner;
+ 
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int pass = 0, fail = 0;
+ 
+        for (int i = 0; i < n; i++) {
+            char r = sc.next().charAt(0);
+            if (r == 'P') pass++;
+            else fail++;
+        }
+ 
+        System.out.println("Passed=" + pass + " Failed=" + fail);
+    }
+}
+Set 3
+Question 1. Test oracle: check an addition
+Read a, b and the expected sum. Print PASS if a + b equals the expected value, else FAIL.
+Test conditions
+#
+Condition
+Input
+Expected output
+1
+Expected value is correct
+4 6 10
+PASS
+2
+Expected value is 1 less
+7 8 14
+FAIL
+3
+Expected value is 1 more
+5 5 11
+FAIL
+4
+One input is zero
+0 9 9
+PASS
+5
+One input is negative
+10 -4 6
+PASS
+Solution
+import java.util.Scanner;
+ 
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int expected = sc.nextInt();
+        String result = "";
+ 
+        if (a + b == expected) result = "PASS";
+        else result = "FAIL";
+ 
+        System.out.println(result);
+    }
+}
+Question 2. Generate boundary values
+Read min and max of a range. Print min, min+1, middle, max-1, max on one line. Middle is (min + max) / 2.
+Test conditions
+#
+Condition
+Input
+Expected output
+1
+Normal range
+10 20
+10 11 15 19 20
+2
+Range starting at 1
+1 10
+1 2 5 9 10
+3
+Middle is not a whole number
+5 10
+5 6 7 9 10
+4
+Negative minimum
+-10 10
+-10 -9 0 9 10
+5
+Large range
+1000 5000
+1000 1001 3000 4999 5000
+Solution
+import java.util.Scanner;
+ 
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int min = sc.nextInt();
+        int max = sc.nextInt();
+        String result = "";
+ 
+        result = min + " " + (min + 1) + " " + ((min + max) / 2) + " " + (max - 1) + " " + max;
+ 
+        System.out.println(result);
+    }
+}
+Question 3. Bug life cycle: next status
+The order is New, Assigned, Open, Fixed, Retest, Closed. Read the current status. Print the next status. For Closed, print None.
+Test conditions
+#
+Condition
+Input
+Expected output
+1
+Bug is just reported
+New
+Assigned
+2
+Bug is given to a developer
+Assigned
+Open
+3
+Developer is working on it
+Open
+Fixed
+4
+Fix is ready for testing
+Fixed
+Retest
+5
+Final state, no next status
+Closed
+None
+Solution
+import java.util.Scanner;
+ 
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.next();
+        String result = "";
+ 
+        if (s.equals("New")) result = "Assigned";
+        else if (s.equals("Assigned")) result = "Open";
+        else if (s.equals("Open")) result = "Fixed";
+        else if (s.equals("Fixed")) result = "Retest";
+        else if (s.equals("Retest")) result = "Closed";
+        else result = "None";
+ 
+        System.out.println(result);
+    }
+}
+
+
